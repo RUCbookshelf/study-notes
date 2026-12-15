@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yDo5/qJakLxn7XTjHuZFxf18tfQXe8n20IteosRZ5Uo=' 'sha256-FCD3ZMcjShhLi+QvwawXmd+ZjxXvhLq9njxDcgJy5rU=' 'sha256-J8SZfuKMkA8EAOWFjbJwooQIo7pW4aOn9Ryw4rCUVxo='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/BcdufpP5ESsjC6vEvQH+viE6+VKpzaYkuhFgENLpZM=' 'sha256-FCD3ZMcjShhLi+QvwawXmd+ZjxXvhLq9njxDcgJy5rU=' 'sha256-J8SZfuKMkA8EAOWFjbJwooQIo7pW4aOn9Ryw4rCUVxo='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sylvan's Study</title>
 <style id="doorstyle">
 :root{
@@ -404,7 +404,14 @@ chooseAppearance.onclick=()=>{
 
 const field=byId('key'),form=byId('gate'),button=form.querySelector('button[type=submit]'),status=byId('status');
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),v=>v.charCodeAt(0));
-if(self!==top){form.remove();return}
+if(self!==top){
+ let ownHome=false
+ try{
+  ownHome=parent===top&&location.origin==='https://rucbookshelf.github.io'&&
+   top.location.origin===location.origin&&top.location.pathname==='/'
+ }catch{}
+ if(!ownHome){form.remove();return}
+}
 const supportsRoom=()=>matchMedia('(min-width: 520px) and (orientation:landscape)').matches||matchMedia('(min-width: 900px) and (pointer: fine)').matches&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const modes=byId('modePick');
 function displayModes(){modes.hidden=!supportsRoom();modes.disabled=modes.hidden}
