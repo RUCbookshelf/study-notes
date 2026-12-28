@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UMYIrS05sAdGrFAr5Rrvc51mI6vOiP1K7MJhPI2YHdw=' 'sha256-FUya8Z2qhsu85ZQnxuMXwX5A9K9D+OC2GhQFJMRpmcQ=' 'sha256-xYxnwF8Z4my1UTln01rpJUQWh7V0ycYPZTTQ9ooKc4A='; style-src 'unsafe-inline'; img-src data: 'self'; media-src 'self'; connect-src https://api.github.com/repos/RUCbookshelf/study-notes/issues/1/comments; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pIVU77U//y/iW/dTB0Du1f8JwN6Md328jJ6ufJdsjn8=' 'sha256-FUya8Z2qhsu85ZQnxuMXwX5A9K9D+OC2GhQFJMRpmcQ=' 'sha256-xYxnwF8Z4my1UTln01rpJUQWh7V0ycYPZTTQ9ooKc4A=' 'sha256-jtl7PJARva7pgKbiA2tTm3+P3TF2vy7pz38YjBxsJEk='; style-src 'unsafe-inline'; img-src data: 'self'; media-src 'self'; connect-src https://api.github.com/repos/RUCbookshelf/study-notes/issues/1/comments; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Sylvan's Study</title>
 <style id="doorstyle">
 :root{
@@ -1454,7 +1454,7 @@ function studyReady(){
  function load(){
   if(window.SylvanStudy)return Promise.resolve()
   if(!booting)booting=new Promise((ok,bad)=>{
-   const s=document.createElement('script');s.src='room-c58c67c05f19.js';s.integrity='sha256-xYxnwF8Z4my1UTln01rpJUQWh7V0ycYPZTTQ9ooKc4A=';s.crossOrigin='anonymous'
+   const s=document.createElement('script');s.src='room-8ed97b3c9011.js';s.integrity='sha256-jtl7PJARva7pgKbiA2tTm3+P3TF2vy7pz38YjBxsJEk=';s.crossOrigin='anonymous'
    s.onload=()=>window.SylvanStudy?ok():bad();s.onerror=bad;document.head.append(s)
   }).catch(e=>{booting=null;throw e})
   return booting
@@ -1513,7 +1513,7 @@ function studyReady(){
   }
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openIndex();return}
   if(!$('#sSkyBox').hidden||e.metaKey||e.ctrlKey||e.altKey)return
-  if(e.repeat&&['b','B','m','M','p','P','v','h','H','o','O','Enter'].includes(e.key))return
+  if(e.repeat&&['b','B','m','M','p','P','v','h','H','o','O','j','J','Enter'].includes(e.key))return
   if(e.target.closest('button')&&['Enter',' '].includes(e.key))return
   if(engine?.key(e.key))e.preventDefault()
  }
@@ -1521,6 +1521,7 @@ function studyReady(){
  if(!visitor)window.addEventListener('notebook-lock',()=>{engine?.dispose();engine=null})
  if(!visitor)window.addEventListener('hashchange',()=>{if(dialog.open){turn++;engine?.pause();dialog.close();hideIndex();enter.textContent='返回书房'}})
  document.addEventListener('visibilitychange',()=>{if(dialog.open)document.hidden?engine?.pause():engine?.start()},visitor?{signal:signals.signal}:{})
+ if(visitor)byId('gDoor').addEventListener('toggle',()=>{if(byId('gDoor').open&&capable())load().catch(()=>{})},{signal:signals.signal})
  supported()
  if(studyEntry==='room'&&capable()&&(!visitor||!matchMedia('(pointer:coarse),(max-width:899px)').matches&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)))open()
  if(taskRequested)studyDesk.open(1)
